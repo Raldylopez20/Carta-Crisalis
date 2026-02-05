@@ -1,0 +1,380 @@
+:root {
+  --bg-color: #1a1a1a;
+  --envelope-color: #000;
+  --envelope-flap: #222;
+  --envelope-bg: #111;
+  --card-bg: #fff;
+  --text-color: #333;
+  --batman-yellow: #ffec00;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--batman-yellow);
+  /* Yellow background for contrast */
+  background-image: radial-gradient(circle at center, #ffec00 0%, #ffc107 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ENVELOPE STYLES */
+.envelope-wrapper {
+  position: relative;
+  width: 400px;
+  /* Increased size */
+  height: 260px;
+  /* Increased size */
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+  z-index: 10;
+  margin-top: 50px;
+}
+
+.envelope-wrapper:hover {
+  transform: scale(1.02);
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--envelope-bg);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.envelope .front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.envelope .flap {
+  border-left: 200px solid transparent;
+  border-right: 200px solid transparent;
+  border-top: 140px solid var(--envelope-flap);
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: transform 0.6s 0.4s ease, z-index 0.2s 0.4s;
+  z-index: 5;
+}
+
+/* Batman Logo on Flap */
+.batman-logo {
+  position: absolute;
+  top: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: auto;
+  opacity: 0.8;
+}
+
+.envelope .pocket {
+  border-left: 200px solid var(--envelope-color);
+  border-right: 200px solid var(--envelope-color);
+  border-bottom: 130px solid var(--envelope-flap);
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+}
+
+/* Fix CSS triangle shapes for pocket to look like a real envelope */
+.envelope .pocket {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+.envelope .pocket::before,
+.envelope .pocket::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+}
+
+.envelope .pocket::before {
+  left: 0;
+  border-left: 200px solid var(--envelope-color);
+  border-top: 130px solid transparent;
+  border-bottom: 130px solid var(--envelope-color);
+}
+
+.envelope .pocket::after {
+  right: 0;
+  border-right: 200px solid var(--envelope-color);
+  border-top: 130px solid transparent;
+  border-bottom: 130px solid var(--envelope-color);
+}
+
+/* Bottom flap part */
+.envelope .back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-bottom: 130px solid #1a1a1a;
+  border-left: 200px solid transparent;
+  border-right: 200px solid transparent;
+  z-index: 1;
+}
+
+
+.envelope .letter {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background-color: var(--card-bg);
+  top: 5%;
+  left: 5%;
+  border-radius: 5px;
+  z-index: 2;
+  transition: transform 0.6s ease, z-index 0.1s 0.5s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.envelope .letter .text {
+  font-family: 'Dancing Script', cursive;
+  color: #333;
+  font-size: 1.2rem;
+}
+
+/* OPEN STATE ANIMATIONS */
+.envelope-wrapper.open .envelope .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+  /* Moves behind the letter */
+  transition-delay: 0s;
+}
+
+.envelope-wrapper.open .envelope .letter {
+  transform: translateY(-200px);
+  /* Move up higher for larger envelope */
+  z-index: 6;
+  /* Moves in front of pocket */
+  transition: transform 0.8s 0.6s ease;
+}
+
+.container.card-active .envelope-wrapper {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 1s;
+  display: none;
+}
+
+.container.card-active .instruction-text {
+  opacity: 0;
+}
+
+/* Instruction Text */
+.instruction-text {
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #000;
+  background: #ffec00;
+  padding: 10px 20px;
+  border: 3px solid #000;
+  border-radius: 50px;
+  animation: bounce 1.5s infinite;
+  z-index: 20;
+  box-shadow: 5px 5px 0px #000;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.instruction-text.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* CARD DETAILS */
+.card {
+  position: absolute;
+  width: 90%;
+  max-width: 500px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  transform: scale(0.5);
+  opacity: 0;
+  transition: all 0.5s ease;
+  z-index: 20;
+  pointer-events: none;
+  /* Prevent clicks when hidden */
+}
+
+.card.visible {
+  transform: scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  /* Enable clicks when visible */
+}
+
+.hidden {
+  display: none;
+}
+
+.card-title {
+  font-family: 'Dancing Script', cursive;
+  color: var(--envelope-bg);
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.photo-gallery {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.photo-frame {
+  width: 120px;
+  height: 120px;
+  border: 5px solid #fff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: rotate(-5deg);
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.photo-frame:nth-child(2) {
+  transform: rotate(5deg);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: 20px;
+}
+
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: var(--envelope-color);
+  margin-bottom: 20px;
+}
+
+#reset-btn {
+  background-color: var(--envelope-bg);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: background 0.3s;
+}
+
+#reset-btn:hover {
+  background-color: var(--envelope-flap);
+}
+
+/* CONFETTI CANVAS */
+#confetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Let clicks pass through */
+  z-index: 100;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .envelope-wrapper {
+    width: 300px;
+    height: 200px;
+  }
+
+  .card-title {
+    font-size: 2rem;
+  }
+
+  .photo-frame {
+    width: 100px;
+    height: 100px;
+  }
+
+  .envelope .pocket::before {
+    border-left-width: 150px;
+    border-bottom-width: 100px;
+  }
+
+  .envelope .pocket::after {
+    border-right-width: 150px;
+    border-bottom-width: 100px;
+  }
+
+  .envelope .flap {
+    border-left-width: 150px;
+    border-right-width: 150px;
+    border-top-width: 110px;
+  }
+
+  .envelope .back {
+    border-left-width: 150px;
+    border-right-width: 150px;
+    border-bottom-width: 100px;
+  }
+
+  .batman-logo {
+    top: -70px;
+    width: 50px;
+  }
+}
